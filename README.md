@@ -2,6 +2,8 @@
 
 A practical, read-only toolkit of **T-SQL** and **PowerShell** scripts for running large SQL Server estates: daily health checks, Always On Availability Group monitoring, backup compliance and first-response troubleshooting.
 
+Browse and copy every script on the [project site](https://sql-server-dba-toolkit.vercel.app).
+
 It grew out of supporting production estates of hundreds of SQL Server instances (standalone, failover cluster instances and Always On AGs, SQL Server 2012–2022), often on networks with no internet access. Everything here runs offline and changes nothing on the server.
 
 > Environment-specific details (server names, IPs, thresholds tied to a particular organisation) have been removed. Adjust thresholds to your own RPO/RTO policy.

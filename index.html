@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Server DBA Toolkit</title>
+<meta name="description" content="Read-only T-SQL and PowerShell for running large SQL Server estates: health checks, Always On monitoring, backup compliance and first-response troubleshooting.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --bg:#f5f6f8;--panel:#fff;--ink:#16191f;--muted:#5d6673;--line:#e1e4e9;
+  --accent:#a4262c;--accent-soft:#fbeaea;--code:#f7f8fa;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1115;--panel:#161a20;--ink:#e7eaee;--muted:#98a1ad;--line:#2a303a;
+  --accent:#ff8a8f;--accent-soft:#3a1c1e;--code:#0d1117;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:30px 16px 60px}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:30px;line-height:1.15;margin:8px 0 8px;letter-spacing:-.015em}
+.lede{color:var(--muted);max-width:780px;margin:0 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.facts li{font-size:13px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 11px}
+.browser{display:grid;grid-template-columns:290px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:560px}
+@media (max-width:820px){.browser{grid-template-columns:1fr}.list{max-height:280px;border-right:0!important;border-bottom:1px solid var(--line)}}
+.list{border-right:1px solid var(--line);overflow:auto}
+.group{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:16px 14px 6px}
+.item{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-left:3px solid transparent;padding:8px 14px;cursor:pointer}
+.item b{display:block;font:500 13px/1.3 var(--mono)}
+.item span{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.item:hover{background:var(--bg)}
+.item.on{background:var(--accent-soft);border-left-color:var(--accent)}
+.viewer{display:flex;flex-direction:column;min-width:0}
+.vhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.vhead code{font:600 13px var(--mono)}
+.btns{display:flex;gap:6px}
+.btn{font:500 13px/1 system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 10px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.desc{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}
+pre{margin:0;flex:1;overflow:auto;background:var(--code);max-height:640px}
+pre code.hljs{background:transparent;font:12.5px/1.55 var(--mono);padding:16px}
+h2{font-size:19px;margin:38px 0 12px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px;font-size:15px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--bg)}
+td:first-child{font:600 12px var(--mono);white-space:nowrap}
+.cmd{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px;font:12.5px/1.6 var(--mono);overflow:auto;white-space:pre}
+footer{margin-top:36px;color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Open source · MIT</div>
+  <h1>SQL Server DBA Toolkit</h1>
+  <p class="lede">Read-only T-SQL and PowerShell for running large SQL Server estates: daily health checks, Always On Availability Group monitoring, backup compliance and first-response troubleshooting. Built from supporting hundreds of production instances, often on networks with no internet access.</p>
+  <ul class="facts">
+    <li>SQL Server 2012–2022</li><li>Standalone · FCI · Always On AGs</li><li>Changes nothing on the server</li><li>Runs offline</li><li>One-page HTML summary for 200+ instances</li>
+  </ul>
+
+  <div class="browser">
+    <nav class="list" id="list" aria-label="Scripts"></nav>
+    <section class="viewer">
+      <div class="vhead"><code id="vpath"></code>
+        <div class="btns"><button class="btn" id="copy" type="button">Copy</button><a class="btn" id="raw" target="_blank" rel="noopener">Raw</a><a class="btn" id="dl" download>Download</a></div>
+      </div>
+      <div class="desc" id="vdesc"></div>
+      <pre><code id="code" class="hljs">Loading…</code></pre>
+    </section>
+  </div>
+
+  <h2>Design choices</h2>
+  <div class="cols">
+    <div class="card"><h3>Read-only by default</h3><p>Nothing is created, altered or cleared, so every script is safe on production and acceptable to change-control boards.</p></div>
+    <div class="card"><h3>Offline-friendly</h3><p>Only the SqlServer PowerShell module is needed. No agents, no internet, no central server: it works inside air-gapped networks.</p></div>
+    <div class="card"><h3>Signal over noise</h3><p>The estate summary lists exceptions only, so a 200-instance estate fits on one page and the on-call DBA sees what needs action first.</p></div>
+  </div>
+
+  <h2>What the estate-wide health check flags</h2>
+  <table>
+    <tr><th>Severity</th><th>Flags</th></tr>
+    <tr><td>HIGH</td><td>Missing or overdue backups against RPO thresholds · AG replicas or databases not HEALTHY · volumes below the free-space threshold</td></tr>
+    <tr><td>MEDIUM</td><td>SQL Agent jobs that failed in the last 24 hours</td></tr>
+    <tr><td>ERROR</td><td>Instances or checks that could not be reached</td></tr>
+  </table>
+
+  <h2>Quick start</h2>
+  <div class="cmd">Install-Module SqlServer -Scope CurrentUser        # once; copy the module folder on air-gapped hosts
+Copy-Item .\powershell\servers.sample.txt .\powershell\servers.txt
+.\powershell\Invoke-SqlHealthCheck.ps1 -ServerListPath .\powershell\servers.txt -OutputPath D:\HealthChecks
+
+# Before a planned AG failover
+.\powershell\Test-AgFailoverReadiness.ps1 -PrimaryInstance SQL01 -TargetInstance SQL02 -AvailabilityGroup AG_Sales</div>
+  <p style="color:var(--muted);font-size:14px">Single scripts: open any <code>.sql</code> file in SSMS or Azure Data Studio and run it. Needs <code>VIEW SERVER STATE</code> and read access to <code>msdb</code>.</p>
+
+  <footer>Maintained by Praveen Kumar Medipally · <a href="https://github.com/praveen-hadoop/sql-server-dba-toolkit">Source on GitHub</a> · <a href="https://www.linkedin.com/in/praveenkumarmedipally/">LinkedIn</a></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/powershell.min.js"></script>
+<script>
+const SCRIPTS = [
+  ["Health checks", [
+    ["sql/health/01_instance_overview.sql", "Version, CU, uptime, memory, MAXDOP and risky database settings in one row."],
+    ["sql/health/02_ag_health.sql", "Always On replica and database sync state, send/redo queues, estimated data-loss window, distributed AGs."],
+    ["sql/health/03_backup_status.sql", "Last full / differential / log backup per database, flagged against RPO thresholds."],
+    ["sql/health/04_failed_jobs.sql", "SQL Agent jobs that failed recently, and enabled jobs that have stopped running."],
+    ["sql/health/05_disk_and_files.sql", "Volume free space, files close to full, percentage autogrowth, log usage (2016 SP2+)."],
+  ]],
+  ["Troubleshooting", [
+    ["sql/troubleshooting/blocking_chains.sql", "Live blocking tree with the head blocker first, wait time and SQL text."],
+    ["sql/troubleshooting/top_waits.sql", "Where the instance spends its time, with idle waits filtered out."],
+    ["sql/troubleshooting/top_queries_by_cpu.sql", "Most expensive cached statements by CPU, with per-execution averages and plans."],
+    ["sql/troubleshooting/recent_deadlocks.sql", "Deadlock graphs from the built-in system_health session. No extra tracing."],
+    ["sql/troubleshooting/tempdb_usage.sql", "What is filling tempdb: by category, then by session (user, internal, version store)."],
+  ]],
+  ["Maintenance", [
+    ["sql/maintenance/index_fragmentation.sql", "Fragmentation (LIMITED mode, safe on large databases) with ready-to-run REBUILD / REORGANIZE commands."],
+  ]],
+  ["PowerShell", [
+    ["powershell/Invoke-SqlHealthCheck.ps1", "Runs every health script across many instances and writes CSVs, findings.csv and a one-page HTML summary of exceptions."],
+    ["powershell/Test-AgFailoverReadiness.ps1", "Pre-failover checklist: sync state, redo queue, logins with matching SIDs, Agent jobs, linked servers."],
+    ["powershell/servers.sample.txt", "Instance list format for the estate-wide run."],
+  ]],
+];
+
+const $ = (id) => document.getElementById(id);
+const cache = {};
+let current;
+
+$("list").innerHTML = SCRIPTS.map(([g, items]) =>
+  `<div class="group">${g}</div>` + items.map(([p, d]) =>
+    `<button class="item" type="button" data-path="${p}"><b>${p.split("/").pop()}</b><span>${d}</span></button>`).join("")
+).join("");
+
+async function show(path) {
+  current = path;
+  const desc = SCRIPTS.flatMap(([, i]) => i).find(([p]) => p === path)[1];
+  document.querySelectorAll(".item").forEach(b => b.classList.toggle("on", b.dataset.path === path));
+  $("vpath").textContent = path; $("vdesc").textContent = desc;
+  $("raw").href = path; $("dl").href = path; $("dl").setAttribute("download", path.split("/").pop());
+  const el = $("code");
+  el.textContent = "Loading…";
+  try {
+    cache[path] ??= await fetch(path).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+    if (current !== path) return;
+    el.removeAttribute("data-highlighted");
+    el.className = "hljs language-" + (path.endsWith(".ps1") ? "powershell" : path.endsWith(".sql") ? "sql" : "plaintext");
+    el.textContent = cache[path];
+    if (window.hljs) hljs.highlightElement(el);
+  } catch (e) { el.textContent = "Could not load " + path; }
+  if (location.hash.slice(1) !== path) history.replaceState(null, "", "#" + path);
+}
+
+$("list").addEventListener("click", e => { const b = e.target.closest(".item"); if (b) show(b.dataset.path); });
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(cache[current] || ""); $("copy").textContent = "Copied"; }
+  catch { $("copy").textContent = "Copy failed"; }
+  setTimeout(() => $("copy").textContent = "Copy", 1400);
+};
+const start = decodeURIComponent(location.hash.slice(1));
+show(SCRIPTS.flatMap(([, i]) => i).some(([p]) => p === start) ? start : SCRIPTS[0][1][0][0]);
+</script>
+</body>
+</html>
