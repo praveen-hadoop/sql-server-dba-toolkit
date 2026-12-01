@@ -1,0 +1,5 @@
+# One SQL Server instance per line. Lines starting with # are ignored.
+# Copy this file to servers.txt (servers.txt is git-ignored).
+SQL01
+SQL02\INSTANCE2
+aglistener01,1433
